@@ -1,0 +1,633 @@
+/* ========================= */
+/* CONFIGURACIÓN GENERAL */
+/* ========================= */
+
+/* Quitamos márgenes y paddings por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Fondo general de la página */
+body {
+  background: #f4f6fb;
+  color: #111827;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+/* Barra superior azul */
+.header {
+  width: 100%;
+  height: 78px;
+  background: linear-gradient(135deg, #1e3a8a, #3349a3);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Contenedor del logo y nombre */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Imagen del logo */
+.hero-character {
+  width: 64px;
+  height: auto;
+}
+
+/* Nombre SJLWatts */
+.logo-container h1 {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* ========================= */
+/* LAYOUT PRINCIPAL */
+/* ========================= */
+
+/* Contenedor principal dividido en panel izquierdo y mapa */
+.main-container {
+  width: 100%;
+  min-height: calc(100vh - 78px);
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 24px;
+  padding: 18px 35px 25px 35px;
+}
+
+/* ========================= */
+/* PANEL IZQUIERDO */
+/* ========================= */
+
+/* Tarjeta de cálculo de ruta */
+.route-card {
+  background: white;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+  height: fit-content;
+}
+
+/* Título principal de la tarjeta */
+.card-title h2 {
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Descripción debajo del título */
+.card-title p {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+/* ========================= */
+/* FORMULARIO */
+/* ========================= */
+
+/* Formulario de origen y destino */
+.route-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Etiquetas de los campos */
+.input-group label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Caja visual del select */
+.input-box {
+  width: 100%;
+  height: 47px;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+/* Iconos dentro de los campos */
+.input-box i {
+  color: #2563eb;
+  font-size: 17px;
+}
+
+/* Input de texto, por si luego lo vuelves a usar */
+.input-box input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Select para elegir calle de inicio y destino */
+.input-box select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #111827;
+  cursor: pointer;
+}
+
+/* Efecto cuando el input o select está seleccionado */
+.input-box:focus-within {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* ========================= */
+/* BOTÓN CALCULAR */
+/* ========================= */
+
+/* Botón calcular ruta */
+.btn-calculate {
+  height: 48px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: 0.3s;
+}
+
+/* Icono dentro del botón */
+.btn-calculate i {
+  margin-right: 8px;
+}
+
+/* Efecto hover del botón */
+.btn-calculate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+/* ========================= */
+/* RESULTADOS */
+/* ========================= */
+
+/* Título Resultado de la ruta */
+.results-title h3 {
+  margin-top: 25px;
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Cajas de resultados */
+.result-box {
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Texto pequeño dentro de resultado */
+.result-box span {
+  font-size: 12px;
+  color: #374151;
+}
+
+/* Texto grande del resultado */
+.result-box strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Caja de distancia */
+.distance {
+  background: #bfdbfe;
+}
+
+/* Caja de costo */
+.cost {
+  background: #bbf7d0;
+}
+
+/* Caja de estado */
+.status {
+  background: #fecaca;
+}
+
+/* ========================= */
+/* NOTA INFORMATIVA */
+/* ========================= */
+
+/* Caja de nota */
+.note-box {
+  background: #93c5fd;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Icono de la nota */
+.note-box i {
+  color: #1e3a8a;
+  margin-top: 3px;
+}
+
+/* Texto de la nota */
+.note-box p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #1e3a8a;
+}
+
+/* ========================= */
+/* BOTÓN GRAFO EXPANDIDO */
+/* ========================= */
+
+/* Botón para abrir la vista expandida del grafo */
+.btn-expanded {
+  width: 100%;
+  height: 48px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #0f172a;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Efecto cuando el mouse pasa encima */
+.btn-expanded:hover {
+  background: #1e293b;
+  transform: translateY(-2px);
+}
+
+/* ========================= */
+/* PANEL DERECHO */
+/* ========================= */
+
+/* Sección del mapa y tarjetas */
+.map-section {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Contenedor general del mapa */
+.map-container {
+  width: 100%;
+  height: 540px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+}
+
+/* Mapa real de Leaflet */
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Caja de texto encima del mapa */
+.map-overlay {
+  position: absolute;
+  left: 35px;
+  bottom: 35px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 18px 22px;
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+  z-index: 500;
+}
+
+/* Título dentro del overlay */
+.map-overlay h2 {
+  font-size: 28px;
+  color: #1e3a8a;
+}
+
+/* Texto dentro del overlay */
+.map-overlay p {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* ========================= */
+/* TARJETAS INFERIORES */
+/* ========================= */
+
+/* Contenedor de tarjetas inferiores */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* Tarjeta individual */
+.stat-card {
+  background: white;
+  border-radius: 24px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+/* Icono circular de cada tarjeta */
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* Icono azul */
+.stat-icon.blue {
+  background: #2563eb;
+}
+
+/* Icono amarillo */
+.stat-icon.yellow {
+  background: #f59e0b;
+}
+
+/* Título de la tarjeta */
+.stat-card h3 {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+/* Texto descriptivo de la tarjeta */
+.stat-card p {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* Número grande de la tarjeta */
+.stat-card strong {
+  display: block;
+  font-size: 30px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* Texto pequeño de la tarjeta */
+.stat-card small {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* ========================= */
+/* VISTA DE GRAFO EXPANDIDO */
+/* ========================= */
+
+/* Contenedor principal de la vista expandida */
+.expanded-container {
+  width: 100%;
+  min-height: calc(100vh - 78px);
+  padding: 22px 35px 30px 35px;
+}
+
+/* Barra superior */
+.expanded-toolbar {
+  background: white;
+  border-radius: 20px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+/* Título de la vista */
+.expanded-toolbar h2 {
+  font-size: 24px;
+  color: #0f172a;
+}
+
+/* Descripción de la vista */
+.expanded-toolbar p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* Botón volver */
+.btn-back {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Efecto del botón volver */
+.btn-back:hover {
+  background: #1d4ed8;
+}
+
+/* Contenedor de tarjetas resumen */
+.expanded-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+/* Tarjeta resumen */
+.summary-box {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+/* Texto pequeño de resumen */
+.summary-box span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Texto grande de resumen */
+.summary-box strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+  color: #0f172a;
+}
+
+/* Tarjeta del recorrido escrito */
+.route-text-card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+/* Título del recorrido */
+.route-text-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #1e3a8a;
+}
+
+/* Texto del recorrido */
+.route-text-card p {
+  font-size: 15px;
+  color: #334155;
+  line-height: 1.7;
+}
+
+/* Tarjeta donde se muestra el grafo */
+.graph-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  min-height: 420px;
+  overflow: auto;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+/* Contenedor del SVG generado */
+.graph-wrapper {
+  width: 100%;
+  overflow: auto;
+  text-align: center;
+}
+
+/* Ajustamos el SVG para que se vea mejor */
+.graph-wrapper svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mensaje cuando no hay grafo */
+.empty-graph {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #64748b;
+}
+
+/* Icono del mensaje vacío */
+.empty-graph i {
+  font-size: 40px;
+  color: #2563eb;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+/* Adaptación para tablets */
+@media (max-width: 950px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+
+  .map-container {
+    height: 420px;
+  }
+}
+
+@media (max-width: 800px) {
+  .expanded-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .expanded-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 0 20px;
+  }
+
+  .logo-container h1 {
+    font-size: 26px;
+  }
+
+  .hero-character {
+    width: 58px;
+  }
+
+  .main-container {
+    padding: 20px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .map-overlay {
+    left: 18px;
+    bottom: 18px;
+    padding: 14px 16px;
+  }
+
+  .map-overlay h2 {
+    font-size: 22px;
+  }
+
+  .map-overlay p {
+    font-size: 12px;
+  }
+
+  .expanded-container {
+    padding: 18px;
+  }
+}

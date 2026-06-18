@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración de caracteres -->
+  <meta charset="UTF-8">
+
+  <!-- Hace que la página se adapte a diferentes pantallas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título de la pestaña -->
+  <title>SJLWatts - Calculadora de rutas</title>
+
+  <!-- CSS propio conectado con Flask -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Iconos de Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Fuente Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS de Leaflet para el mapa -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+
+      <!-- Logo del proyecto -->
+      <div class="hero-image">
+        <img src="{{ url_for('static', filename='img/logo_sjl.png') }}" alt="Logo SJLWatts" class="hero-character">
+      </div>
+
+      <!-- Nombre del proyecto -->
+      <h1>SJLWatts</h1>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- PANEL IZQUIERDO -->
+    <section class="route-card">
+
+      <!-- Título de la tarjeta -->
+      <div class="card-title">
+        <h2>Calculadora de rutas</h2>
+        <p>Busca el camino más eficiente dentro de la red eléctrica.</p>
+      </div>
+
+      <!-- Formulario de rutas -->
+      <form class="route-form">
+
+        <!-- Selección de calle de inicio -->
+        <div class="input-group">
+          <label for="inicio">Punto de inicio</label>
+
+          <div class="input-box">
+            <i class="fa-solid fa-location-dot"></i>
+
+            <!-- Select con nombres de calles enviados desde Flask -->
+            <select id="inicio">
+              {% for calle in calles %}
+                <option value="{{ calle }}">{{ calle }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Selección de calle de destino -->
+        <div class="input-group">
+          <label for="destino">Punto de destino</label>
+
+          <div class="input-box">
+            <i class="fa-solid fa-map-pin"></i>
+
+            <!-- Select con nombres de calles enviados desde Flask -->
+            <select id="destino">
+              {% for calle in calles %}
+                <option value="{{ calle }}">{{ calle }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Botón para calcular la ruta en el mapa -->
+        <button type="button" class="btn-calculate" onclick="calcularRuta()">
+          <i class="fa-solid fa-route"></i>
+          Calcular ruta
+        </button>
+
+      </form>
+
+      <!-- Título de resultados -->
+      <div class="results-title">
+        <h3>Resultado de la ruta</h3>
+      </div>
+
+      <!-- Resultado de distancia -->
+      <div class="result-box distance">
+        <span>Distancia total</span>
+        <strong id="distancia">-- km</strong>
+      </div>
+
+      <!-- Resultado de costo -->
+      <div class="result-box cost">
+        <span>Costo total</span>
+        <strong id="costo">S/. --</strong>
+      </div>
+
+      <!-- Estado de la ruta -->
+      <div class="result-box status">
+        <span>Estado</span>
+        <strong id="estado">Ruta pendiente</strong>
+      </div>
+
+      <!-- Nota informativa -->
+      <div class="note-box">
+        <i class="fa-solid fa-circle-info"></i>
+        <p>
+          El costo se calcula según la longitud de la ruta y la tarifa promedio
+          definida en el sistema.
+        </p>
+      </div>
+
+      <!-- Botón para abrir el grafo expandido usando origen y destino seleccionados -->
+      <button type="button" class="btn-expanded" onclick="abrirGrafoExpandido()">
+        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+        Ver grafo expandido
+      </button>
+
+    </section>
+
+    <!-- PANEL DERECHO -->
+    <section class="map-section">
+
+      <!-- Contenedor del mapa -->
+      <div class="map-container">
+
+        <!-- Aquí se carga Leaflet -->
+        <div id="map"></div>
+
+        <!-- Texto sobre el mapa -->
+        <div class="map-overlay">
+          <h2>San Juan de Lurigancho</h2>
+          <p>Vista referencial del mapa de rutas eléctricas</p>
+        </div>
+
+      </div>
+
+      <!-- Tarjetas inferiores -->
+      <div class="stats-container">
+
+        <!-- Tarjeta de puntos -->
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-circle-nodes"></i>
+          </div>
+
+          <h3>Puntos</h3>
+          <p>Totales en el mapa</p>
+          <strong>14205</strong>
+        </div>
+
+        <!-- Tarjeta de costo promedio -->
+        <div class="stat-card">
+          <div class="stat-icon yellow">
+            <i class="fa-solid fa-coins"></i>
+          </div>
+
+          <h3>Costo</h3>
+          <p>Costo promedio</p>
+          <strong>S/. 40</strong>
+          <small>por km en la red eléctrica</small>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- JS de Leaflet -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- JS propio del mapa -->
+  <script src="{{ url_for('static', filename='js/mapa.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración de caracteres -->
+  <meta charset="UTF-8">
+
+  <!-- Hace que la página se adapte a pantallas pequeñas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título de la pestaña -->
+  <title>SJLWatts - Grafo expandido</title>
+
+  <!-- CSS principal conectado con Flask -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Iconos de Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Fuente Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+
+      <!-- Logo del proyecto -->
+      <div class="hero-image">
+        <img src="{{ url_for('static', filename='img/logo_sjl.png') }}" alt="Logo SJLWatts" class="hero-character">
+      </div>
+
+      <!-- Nombre del proyecto -->
+      <h1>SJLWatts</h1>
+
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DEL GRAFO EXPANDIDO -->
+  <main class="expanded-container">
+
+    <!-- Barra superior -->
+    <div class="expanded-toolbar">
+
+      <!-- Título de la vista -->
+      <div>
+        <h2>Grafo expandido de la ruta</h2>
+        <p>Visualización del recorrido calculado con Dijkstra.</p>
+      </div>
+
+      <!-- Botón para volver a la página principal -->
+      <a href="/" class="btn-back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Volver
+      </a>
+
+    </div>
+
+    <!-- Tarjetas resumen -->
+    <div class="expanded-summary">
+
+      <!-- Estado de la ruta -->
+      <div class="summary-box">
+        <span>Estado</span>
+        <strong>{{ estado }}</strong>
+      </div>
+
+      <!-- Distancia total -->
+      <div class="summary-box">
+        <span>Distancia total</span>
+        <strong>{{ distancia_km }} km</strong>
+      </div>
+
+      <!-- Costo total -->
+      <div class="summary-box">
+        <span>Costo total</span>
+        <strong>S/. {{ costo_total }}</strong>
+      </div>
+
+    </div>
+
+    <!-- Recorrido escrito -->
+    <div class="route-text-card">
+      <h3>Recorrido</h3>
+      <p>{{ recorrido }}</p>
+    </div>
+
+    <!-- Tarjeta donde se muestra el grafo -->
+    <div class="graph-card">
+
+      {% if grafo_svg %}
+        <!-- Mostramos el SVG generado por Graphviz -->
+        <div class="graph-wrapper">
+          {{ grafo_svg | safe }}
+        </div>
+      {% else %}
+        <!-- Mensaje si no hay grafo disponible -->
+        <div class="empty-graph">
+          <i class="fa-solid fa-circle-info"></i>
+          <p>No hay grafo para mostrar.</p>
+        </div>
+      {% endif %}
+
+    </div>
+
+  </main>
+
+</body>
+</html>
