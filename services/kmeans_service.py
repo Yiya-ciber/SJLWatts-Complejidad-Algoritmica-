@@ -3,48 +3,31 @@ from sklearn.cluster import KMeans
 
 def segmentar_red_electrica(nodes_df, n_clusters=5):
     """
-    Se aplica el algoritmo K-Means para segmentar las subestaciones (nodos)
-    en grupos basados en su ubicacion geografica (latitud y longitud).
-    Esto ayuda a la planificacion energetica por sectores.
+    Agrupa las subestaciones en sectores geograficos para mejorar la gestion.
+    Utiliza coordenadas latitud (y) y longitud (x).
     """
     try:
-        # Extraemos las coordenadas (y = latitud, x = longitud)
-        # Nos aseguramos de que no haya valores nulos
-        coordenadas = nodes_df[['y', 'x']].dropna()
+        # Seleccion de coordenadas y limpieza de datos
+        puntos = nodes_df[['y', 'x']].dropna()
+        
+        if len(puntos) < n_clusters:
+            n_clusters = len(puntos)
 
-        if coordenadas.empty:
-            return {
-                "estado": "Error",
-                "mensaje": "No hay datos de coordenadas suficientes para el clustering."
-            }
-
-        # Inicializamos y aplicamos K-Means
+        # Aplicacion de K-Means
         kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
-        clusters = kmeans.fit_predict(coordenadas)
+        puntos['sector'] = kmeans.fit_predict(puntos)
 
-        # Creamos una copia del DataFrame para no modificar el original
-        resultado_df = nodes_df.copy()
-        resultado_df['cluster'] = clusters
-
-        # Resumen de la segmentacion
-        conteo_por_sector = resultado_df['cluster'].value_counts().to_dict()
-
+        # Resumen de nodos por cada sector encontrado
+        conteo = puntos['sector'].value_counts().sort_index().to_dict()
+        
         return {
             "estado": "Segmentacion exitosa",
-            "n_sectores": n_clusters,
-            "distribucion": conteo_por_sector,
+            "total_sectores": n_clusters,
+            "nodos_por_sector": conteo,
             "centroides": kmeans.cluster_centers_.tolist(),
-            "mensaje": f"La red ha sido dividida en {n_clusters} sectores para optimizar la gestion."
+            "mensaje": "La red ha sido sectorizada para optimizar el mantenimiento."
         }
-
     except Exception as e:
-        return {
-            "estado": "Error en el proceso de clustering",
-            "mensaje": str(e)
-        }
+        return {"estado": "Error en clustering", "mensaje": str(e)}
 
-def obtener_nodos_por_cluster(nodes_df_con_clusters, cluster_id):
-    """
-    Filtra los nodos que pertenecen a un sector especifico.
-    """
-    return nodes_df_con_clusters[nodes_df_con_clusters['cluster'] == cluster_id]
+
