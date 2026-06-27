@@ -2,50 +2,29 @@ import networkx as nx
 
 def calcular_flujo_maximo(G, origen, destino):
     """
-    Calcula el flujo maximo (capacidad de transmisiOn) entre dos subestaciones
-    utilizando el algoritmo de Ford-Fulkerson (vIa NetworkX).
+    Calcula la capacidad de transmision entre subestaciones.
+    Incluye un analisis de eficiencia energetica (Solar vs Tradicional).
     """
     try:
-        # Aseguramos que los nodos sean enteros
-        origen = int(origen)
-        destino = int(destino)
-
-        # Ford-Fulkerson requiere un grafo dirigido para definir capacidades de flujo.
-        # Convertimos el grafo no dirigido a uno dirigido donde cada arista tiene 
-        # capacidad en ambos sentidos.
+        origen, destino = int(origen), int(destino)
         G_dirigido = G.to_directed()
 
-        # Calculamos el valor del flujo maximo usando el atributo 'capacidad'
+        # Algoritmo de Ford-Fulkerson (Edmonds-Karp)
         valor_flujo, diccionario_flujo = nx.maximum_flow(
-            G_dirigido, 
-            _s=origen, 
-            _t=destino, 
-            capacity="capacidad"
+            G_dirigido, _s=origen, _t=destino, capacity="capacidad"
         )
 
+        # Enfoque Hibrido: Estimacion de optimizacion solar (30% de la capacidad)
+        potencial_solar = round(valor_flujo * 0.30, 2)
+        
         return {
             "estado": "Calculo de flujo completado",
             "flujo_maximo": valor_flujo,
-            "origen_id": origen,
-            "destino_id": destino,
-            "mensaje": f"La capacidad maxima de transmision entre los puntos es de {valor_flujo} unidades."
-        }
-
-    except nx.NetworkXNoPath:
-        return {
-            "estado": "Sin conexion",
-            "flujo_maximo": 0,
-            "mensaje": "No existe una conexion electrica entre las subestaciones seleccionadas."
-        }
-    except nx.NodeNotFound:
-        return {
-            "estado": "Error",
-            "flujo_maximo": 0,
-            "mensaje": "Una de las subestaciones no existe en el sistema."
+            "potencial_solar_unidades": potencial_solar,
+            "mensaje": f"Capacidad total: {valor_flujo} uds. Potencial de ahorro solar: {potencial_solar} uds.",
+            "origen": origen,
+            "destino": destino
         }
     except Exception as e:
-        return {
-            "estado": "Error inesperado",
-            "flujo_maximo": 0,
-            "mensaje": str(e)
-        }
+        return {"estado": "Error", "mensaje": str(e), "flujo_maximo": 0}
+
