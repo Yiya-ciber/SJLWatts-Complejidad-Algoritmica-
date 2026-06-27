@@ -6,6 +6,8 @@ from services.dijkstra_service import calcular_ruta_minima
 
 from services.graphviz_service import generar_grafo_ruta
 
+import utils.transport
+import utils.session
 #Creacion de la aplicacion
 app = Flask(__name__)
 

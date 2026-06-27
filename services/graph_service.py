@@ -1,10 +1,14 @@
+import os
 import pandas as pd
 import networkx as nx
 
+# Carpeta raíz del proyecto (un nivel arriba de services/)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 def cargar_grafo():
     #Leer archivos csv
-    nodes = pd.read_csv("data/nodes_sjl_final.csv")
-    edges = pd.read_csv("data/edges_sjl_final.csv")
+    nodes = pd.read_csv(os.path.join(BASE_DIR, "data", "nodes_sjl_final.csv"))
+    edges = pd.read_csv(os.path.join(BASE_DIR, "data", "edges_sjl_final.csv"))
 
      #IDs de los nodos a enteros
     nodes["osmid"] = nodes["osmid"].astype(int)
